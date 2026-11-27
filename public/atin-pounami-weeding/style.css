@@ -130,6 +130,8 @@ html[lang="bn"] .scroll-cue{font-family:var(--serif);letter-spacing:normal}
 .event-copy h3{font:400 15cqw/1.1 var(--script);color:var(--wine);margin:2.5cqw 0 1.5cqw}
 .event-copy time{font-size:5.4cqw;font-weight:650}
 .event-copy .hour{font-size:3.25cqw;color:var(--wine);margin:2cqw 0 5cqw}
+.wedding .event-copy{bottom:28%}
+.wedding .address span{display:block}
 .hall{font-weight:700;font-size:7cqw}.address{font-size:4.8cqw}
 .map-link{margin-top:4cqw;padding:1.5cqw 3.4cqw;min-height:32px;display:inline-grid;place-items:center;letter-spacing:.1em;border:1px solid #b38750;border-radius:99px;text-decoration:none;font-size:max(.7rem,3.05cqw);color:#70411a;background:#fff8eb}
 .book-controls{display:none}
