@@ -12,8 +12,8 @@
   <link rel="icon" href="assets/lotus.webp">
   <link rel="preload" as="font" fetchpriority="high" type="font/woff2" crossorigin href="assets/fonts/GreatVibes.woff2">
   <link rel="preload" as="font" fetchpriority="high" type="font/woff2" crossorigin href="assets/fonts/Cormorant.woff2">
-  <link rel="stylesheet" href="style.css?v=couple-photos">
-  <script src="invitation.js?v=encrypted-album" defer></script>
+  <link rel="stylesheet" href="style.css?v=open-gallery">
+  <script src="invitation.js?v=open-gallery" defer></script>
   <noscript><style>#invitation-content[hidden]{display:block!important}</style></noscript>
 </head>
 <body class="cover-body">
@@ -111,47 +111,44 @@
   </section>
   <section id="memories" class="memories">
     <header class="section-head"><p class="overline" data-bn="আমাদের এক ঝলক">A glimpse of us</p><h2 class="script" data-bn="নতুন স্মৃতি গড়ার আগে কিছু পুরোনো স্মৃতি">Our memories before we create more memories</h2><picture class="artwork flourish" data-art="flourish"><img width="392" height="75" loading="lazy" decoding="async" src="assets/flourish.webp" alt=""></picture></header>
-    <form class="gallery-gate" id="gallery-gate" data-salt="Q6MCFYsfWT9FxdUgCMis2g==">
-      <label for="guest-code" data-bn="ছবি দেখতে অতিথিদের পাসকোড দিন">Enter your guest passcode to see our photos</label>
-      <input id="guest-code" type="password" required maxlength="128" autocomplete="off" autocapitalize="none" spellcheck="false">
-      <button class="button" type="submit" data-bn="ছবিগুলি দেখুন">View photos</button>
-      <p role="status" id="gate-status"></p>
-    </form>
-    <div id="guest-album" hidden>
     <div class="gallery" aria-label="Photo gallery" data-bn-label="ছবির অ্যালবাম">
       <button class="photo" aria-label="Focus on photo 1 of 5" data-bn-label="৫টি ছবির মধ্যে ১ নম্বর ছবিটি দেখুন" aria-pressed="true">
         <picture class="artwork" data-art="memory-1">
-          <img width="640" height="800" loading="lazy" decoding="async" data-photo="memory-1"
+          <img width="640" height="800" loading="lazy" decoding="async" src="assets/memory-1.webp"
+               srcset="assets/memory-1-320.webp 320w, assets/memory-1.webp 640w" sizes="(max-width: 899px) 204px, min(15.6vw, 295px)"
                alt="Atin and Pounami wearing flower garlands" data-bn-alt="অতীন ও পৌনমীর গলায় ফুলের মালা">
         </picture>
       </button>
       <button class="photo" aria-label="Focus on photo 2 of 5" data-bn-label="৫টি ছবির মধ্যে ২ নম্বর ছবিটি দেখুন" aria-pressed="false">
         <picture class="artwork" data-art="memory-2">
-          <img width="640" height="800" loading="lazy" decoding="async" data-photo="memory-2"
+          <img width="640" height="800" loading="lazy" decoding="async" src="assets/memory-2.webp"
+               srcset="assets/memory-2-320.webp 320w, assets/memory-2.webp 640w" sizes="(max-width: 899px) 204px, min(15.6vw, 295px)"
                alt="An outdoor selfie with Atin in yellow" data-bn-alt="হলুদ পাঞ্জাবি পরা অতীন ও পৌনমীর সেলফি">
         </picture>
       </button>
       <button class="photo" aria-label="Focus on photo 3 of 5" data-bn-label="৫টি ছবির মধ্যে ৩ নম্বর ছবিটি দেখুন" aria-pressed="false">
         <picture class="artwork" data-art="memory-3">
-          <img width="640" height="800" loading="lazy" decoding="async" data-photo="memory-3"
+          <img width="640" height="800" loading="lazy" decoding="async" src="assets/memory-3.webp"
+               srcset="assets/memory-3-320.webp 320w, assets/memory-3.webp 640w" sizes="(max-width: 899px) 204px, min(15.6vw, 295px)"
                alt="Atin and Pounami taking a selfie among the trees" data-bn-alt="গাছের মাঝে অতীন ও পৌনমীর সেলফি">
         </picture>
       </button>
       <button class="photo" aria-label="Focus on photo 4 of 5" data-bn-label="৫টি ছবির মধ্যে ৪ নম্বর ছবিটি দেখুন" aria-pressed="false">
         <picture class="artwork" data-art="memory-4">
-          <img width="640" height="800" loading="lazy" decoding="async" data-photo="memory-4"
+          <img width="640" height="800" loading="lazy" decoding="async" src="assets/memory-4.webp"
+               srcset="assets/memory-4-320.webp 320w, assets/memory-4.webp 640w" sizes="(max-width: 899px) 204px, min(15.6vw, 295px)"
                alt="An evening selfie of Atin and Pounami" data-bn-alt="সন্ধ্যায় অতীন ও পৌনমীর সেলফি">
         </picture>
       </button>
       <button class="photo" aria-label="Focus on photo 5 of 5" data-bn-label="৫টি ছবির মধ্যে ৫ নম্বর ছবিটি দেখুন" aria-pressed="false">
         <picture class="artwork" data-art="memory-5">
-          <img width="640" height="800" loading="lazy" decoding="async" data-photo="memory-5"
+          <img width="640" height="800" loading="lazy" decoding="async" src="assets/memory-5.webp"
+               srcset="assets/memory-5-320.webp 320w, assets/memory-5.webp 640w" sizes="(max-width: 899px) 204px, min(15.6vw, 295px)"
                alt="Atin and Pounami looking at each other beside a floral display" data-bn-alt="ফুলের সাজের পাশে একে অপরের দিকে তাকিয়ে অতীন ও পৌনমী">
         </picture>
       </button>
     </div>
     <p class="gallery-help" data-bn="ছবি স্পষ্ট করে দেখতে তাতে চাপ দিন">Tap a photograph to bring it into focus</p>
-    </div>
   </section>
   <section class="count-section" aria-labelledby="clock-title">
     <header class="section-head"><p data-bn="দিন গুনছি">Counting down to</p><h2 id="clock-title" class="script" data-bn="একসঙ্গে পথচলার">Forever</h2></header>

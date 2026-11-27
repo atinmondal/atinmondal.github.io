@@ -140,60 +140,6 @@ function setUpBook() {
   }
 }
 
-function setUpGalleryGate() {
-  const form = document.querySelector("#gallery-gate");
-  const album = document.querySelector("#guest-album");
-  const input = document.querySelector("#guest-code");
-  const status = document.querySelector("#gate-status");
-  const button = form.querySelector("button");
-  const images = [...album.querySelectorAll("img[data-photo]")];
-  const encoder = new TextEncoder();
-
-  async function openPhoto(image, key, small) {
-    const id = image.dataset.photo + (small ? "-320" : "");
-    const response = await fetch("album/" + id + ".bin");
-    if (!response.ok) throw new Error("Photo download failed");
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const clear = await crypto.subtle.decrypt({
-      name: "AES-GCM", iv: bytes.subarray(0, 12), additionalData: encoder.encode(id)
-    }, key, bytes.subarray(12));
-    return new Blob([clear], {type: "image/webp"});
-  }
-
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    if (button.disabled) return;
-    button.disabled = true;
-    status.textContent = localized("Opening your photos…", "ছবিগুলি খোলা হচ্ছে…");
-    try {
-      const material = await crypto.subtle.importKey("raw", encoder.encode(input.value.trim()), "PBKDF2", false, ["deriveKey"]);
-      const salt = Uint8Array.from(atob(form.dataset.salt), letter => letter.charCodeAt(0));
-      const key = await crypto.subtle.deriveKey(
-        {name: "PBKDF2", hash: "SHA-256", salt, iterations: 600000}, material,
-        {name: "AES-GCM", length: 256}, false, ["decrypt"]
-      );
-      const width = innerWidth <= 899 ? 204 : Math.min(innerWidth * 0.156, 295);
-      const small = width * devicePixelRatio <= 320;
-      // Authenticate the first file before downloading the rest of the album.
-      const first = await openPhoto(images[0], key, small);
-      const photos = [first, ...await Promise.all(images.slice(1).map(image => openPhoto(image, key, small)))];
-      photos.forEach((blob, index) => { images[index].src = URL.createObjectURL(blob); });
-      input.value = "";
-      status.textContent = "";
-      form.hidden = true;
-      album.hidden = false;
-      setUpGallery();
-      album.querySelector("button").focus({preventScroll: true});
-    } catch (error) {
-      status.textContent = error.name === "OperationError"
-        ? localized("Please check your guest passcode.", "অতিথিদের পাসকোডটি মিলিয়ে নিন।")
-        : localized("The photos could not load. Please try again.", "ছবিগুলি লোড হয়নি। আবার চেষ্টা করুন।");
-    } finally {
-      button.disabled = false;
-    }
-  });
-}
-
 function setUpGallery() {
   const strip = document.querySelector(".gallery");
   const photos = [...strip.querySelectorAll(".photo")];
@@ -480,7 +426,7 @@ function setUpInvitation() {
     updateTitle();
     document.querySelector('meta[name="theme-color"]').content = "#f8e1c8";
     setUpBook();
-    setUpGalleryGate();
+    setUpGallery();
     setUpCountdown();
     setUpBlessings();
     const target = document.getElementById(location.hash.slice(1)) || document.querySelector("#welcome");
